@@ -167,6 +167,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .chap-body .lang-label{margin-top:.3rem}
 .jhead .album{margin-top:1.3rem}
 .jhead .album .album-cta{padding:.72rem 1.5rem;font-size:.92rem}
+.herovid{position:relative;margin:0 0 1.8rem;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 44px rgba(0,0,0,.45)}
+.herovid video{display:block;width:100%;height:auto;max-height:72vh;object-fit:cover}
+.hvsound{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:.4rem;border:0;cursor:pointer;padding:.5rem .95rem;border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;color:#231a08;background:linear-gradient(135deg,var(--accent-soft),var(--accent-deep));box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hvsound.is-on{opacity:.55}
+.hvs-ico{font-size:.95rem;line-height:1}
 .jhead .album-note{margin-top:.7rem;color:var(--slate);font-size:.85rem}
 .jhead .album-note.he{direction:rtl;font-family:var(--he-sans);margin-top:.2rem}
 </style>
@@ -189,6 +194,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <main id="main">
   <!-- HERO -->
   <section class="hero"><div class="wrap">
+    <div class="herovid">
+      <video id="hv" playsinline autoplay muted loop preload="auto">
+        <source src="https://www.dropbox.com/scl/fi/i7x496cn6dk7ok3vmyx66/Pilgrimage-2026-27.mp4?rlkey=dn1kh1bxz04ds4a8itqkkbxdb&amp;raw=1" type="video/mp4">
+      </video>
+      <button id="hvsound" class="hvsound" type="button" aria-label="Turn on sound"><span class="hvs-ico" aria-hidden="true">&#128266;</span> Tap for sound</button>
+    </div>
     <div class="kicker">A pilgrimage on foot · departing December 2026</div>
     <h1>Rishikesh to Varanasi</h1>
     <div class="he-title" lang="he" dir="rtl">מרישיקש לוורנאסי</div>
@@ -388,6 +399,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     .catch(function(){ msg.hidden=false; msg.className="form-msg err"; msg.textContent="Could not post that just now. Please try again."; btn.disabled=false; btn.textContent="Post comment \u00b7 \u05e4\u05e8\u05e1\u05d5\u05dd"; });
   }); }
   load();
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('hv'), b=document.getElementById('hvsound');
+  if(!v||!b) return;
+  b.addEventListener('click', function(){
+    if(v.muted){ v.muted=false; v.volume=1; v.play(); b.classList.add('is-on'); b.innerHTML='<span class="hvs-ico" aria-hidden="true">&#128263;</span> Mute'; }
+    else { v.muted=true; b.classList.remove('is-on'); b.innerHTML='<span class="hvs-ico" aria-hidden="true">&#128266;</span> Tap for sound'; }
+  });
 })();
 </script>
 </body>
