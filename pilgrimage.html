@@ -140,6 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .cmt-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .cmt-form{margin-bottom:2.2rem}
 #comments-list{margin-top:.5rem}
+.cmt .ctext-tr{margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);color:var(--slate);font-size:.95rem}
 .cmt{border-top:1px solid var(--line);padding:1.1rem 0}
 .cmt .who{color:var(--ivory);font-weight:600;font-size:.98rem}
 .cmt .meta{color:var(--slate);font-size:.78rem;margin-inline-start:.55rem}
@@ -169,9 +170,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .jhead .album .album-cta{padding:.72rem 1.5rem;font-size:.92rem}
 .herovid{position:relative;margin:0 0 1.8rem;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 44px rgba(0,0,0,.45)}
 .herovid video{display:block;width:100%;height:auto;max-height:72vh;object-fit:cover}
-.hvsound{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:.4rem;border:0;cursor:pointer;padding:.5rem .95rem;border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;color:#231a08;background:linear-gradient(135deg,var(--accent-soft),var(--accent-deep));box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.hvsound.is-on{opacity:.55}
-.hvs-ico{font-size:.95rem;line-height:1}
 .jhead .album-note{margin-top:.7rem;color:var(--slate);font-size:.85rem}
 .jhead .album-note.he{direction:rtl;font-family:var(--he-sans);margin-top:.2rem}
 </style>
@@ -198,7 +196,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <video id="hv" playsinline autoplay muted loop preload="auto">
         <source src="https://www.dropbox.com/scl/fi/i7x496cn6dk7ok3vmyx66/Pilgrimage-2026-27.mp4?rlkey=dn1kh1bxz04ds4a8itqkkbxdb&amp;raw=1" type="video/mp4">
       </video>
-      <button id="hvsound" class="hvsound" type="button" aria-label="Turn on sound"><span class="hvs-ico" aria-hidden="true">&#128266;</span> Tap for sound</button>
     </div>
     <div class="kicker">A pilgrimage on foot · departing December 2026</div>
     <h1>Rishikesh to Varanasi</h1>
@@ -262,8 +259,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         </div>
       </details>
       <div id="entries">
-        <details class="chap"><summary><span class="c-title">24 December 2026</span><span class="c-sub">Rishikesh</span></summary><div class="chap-body"><p>My body is reacting to the beginning phase of my journey. It feels like a deep cleansing is happening. There is also a deep pull toward the Ganga. Last night I started walking along the river, and after two hours I realized it was already midnight and I had to go back to my room.</p><p>There is a settled sense of sadness. What is more prominent now is the sense that I am nothing, and that the personal aspect of this journey is meaningless. There are so many people here, so many sadhus, so many babas. I seem like just another one, of no importance.</p></div></details>
-        <details class="chap"><summary><span class="c-title">23 December 2026</span><span class="c-sub">Rishikesh</span></summary><div class="chap-body"><p>Getting ready in Rishikesh, dealing with all the necessary preparations, specifically the garments that I am looking to wear while I walk, to help myself and the people around me recognize me as a sadhu. Hopefully this can be concluded in the next couple of days, so I can be on my way.</p><div class="gal"><a class="shot" href="road-1.jpg"><img src="road-1.jpg" alt="A priest offering the evening Ganga Aarti by the river at Rishikesh" loading="lazy"></a><a class="shot" href="road-2.jpg"><img src="road-2.jpg" alt="The Ganga Aarti ceremony with red parasols along the riverbank" loading="lazy"></a><a class="shot" href="road-3.jpg"><img src="road-3.jpg" alt="A full moon rising over the lit footbridge across the Ganga" loading="lazy"></a></div></div></details>
+        <details class="chap"><summary><span class="c-title">24 December 2026</span><span class="c-sub">Rishikesh</span></summary><div class="chap-body"><span class="lang-label">English</span><div class="body"><p>My body is reacting to the beginning phase of my journey. It feels like a deep cleansing is happening. There is also a deep pull toward the Ganga. Last night I started walking along the river, and after two hours I realized it was already midnight and I had to go back to my room.</p><p>There is a settled sense of sadness. What is more prominent now is the sense that I am nothing, and that the personal aspect of this journey is meaningless. There are so many people here, so many sadhus, so many babas. I seem like just another one, of no importance.</p></div><div class="he-divider"><span lang="he">עברית</span></div><div class="body he" lang="he" dir="rtl"><p>הגוף שלי מגיב לשלב ההתחלתי של המסע. זה מרגיש כאילו מתרחש ניקוי עמוק. יש גם משיכה עמוקה אל הגנגס. אתמול בלילה התחלתי לצעוד לאורך הנהר, ואחרי שעתיים הבנתי שכבר חצות ושאני צריך לחזור לחדר שלי.</p><p>יש תחושה מושקטת של עצב. מה שבולט יותר עכשיו הוא התחושה שאני כלום, ושההיבט האישי של המסע הזה חסר משמעות. יש כאן כל כך הרבה אנשים, כל כך הרבה סאדהוס, כל כך הרבה באבות. אני נראה כמו עוד אחד, חסר חשיבות.</p></div></div></details>
+        <details class="chap"><summary><span class="c-title">23 December 2026</span><span class="c-sub">Rishikesh</span></summary><div class="chap-body"><span class="lang-label">English</span><div class="body"><p>Getting ready in Rishikesh, dealing with all the necessary preparations, specifically the garments that I am looking to wear while I walk, to help myself and the people around me recognize me as a sadhu. Hopefully this can be concluded in the next couple of days, so I can be on my way.</p></div><div class="he-divider"><span lang="he">עברית</span></div><div class="body he" lang="he" dir="rtl"><p>מתכונן ברישיקש, מטפל בכל ההכנות הנדרשות, ובמיוחד בבגדים שאני מעוניין ללבוש בזמן ההליכה, כדי לעזור לעצמי ולאנשים סביבי לזהות אותי כסאדו. אני מקווה שאפשר יהיה לסיים את זה ביומיים הקרובים, כדי שאוכל לצאת לדרך.</p></div></div></details>
       </div>
     </div>
   </div></section>
@@ -378,11 +375,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       var meta=document.createElement('span'); meta.className='meta'; meta.textContent=fmt(r.created_at);
       head.appendChild(who); head.appendChild(meta);
       var txt=document.createElement('div'); txt.className='ctext'; txt.setAttribute('dir','auto'); txt.textContent=r.body||'';
-      c.appendChild(head); c.appendChild(txt); listEl.appendChild(c);
+      c.appendChild(head); c.appendChild(txt);
+      if(r.body_translation){ var tr=document.createElement('div'); tr.className='ctext-tr'; tr.setAttribute('dir','auto'); tr.textContent=r.body_translation; c.appendChild(tr); }
+      listEl.appendChild(c);
     });
   }
   function load(){
-    fetch(SB_URL+"/rest/v1/pilgrimage_comments?select=id,created_at,name,body&page_id=eq."+PAGE+"&approved=eq.true&order=created_at.desc&limit=300",{headers:headers})
+    fetch(SB_URL+"/rest/v1/pilgrimage_comments?select=id,created_at,name,body,body_translation&page_id=eq."+PAGE+"&approved=eq.true&order=created_at.desc&limit=300",{headers:headers})
       .then(function(r){return r.json();}).then(render).catch(function(){});
   }
   if(form){ form.addEventListener('submit', function(e){
@@ -399,16 +398,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     .catch(function(){ msg.hidden=false; msg.className="form-msg err"; msg.textContent="Could not post that just now. Please try again."; btn.disabled=false; btn.textContent="Post comment \u00b7 \u05e4\u05e8\u05e1\u05d5\u05dd"; });
   }); }
   load();
-})();
-</script>
-<script>
-(function(){
-  var v=document.getElementById('hv'), b=document.getElementById('hvsound');
-  if(!v||!b) return;
-  b.addEventListener('click', function(){
-    if(v.muted){ v.muted=false; v.volume=1; v.play(); b.classList.add('is-on'); b.innerHTML='<span class="hvs-ico" aria-hidden="true">&#128263;</span> Mute'; }
-    else { v.muted=true; b.classList.remove('is-on'); b.innerHTML='<span class="hvs-ico" aria-hidden="true">&#128266;</span> Tap for sound'; }
-  });
 })();
 </script>
 </body>
