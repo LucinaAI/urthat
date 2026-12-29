@@ -141,6 +141,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .cmt-form{margin-bottom:2.2rem}
 #comments-list{margin-top:.5rem}
 .cmt .ctext-tr{margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);color:var(--slate);font-size:.95rem}
+.cmt.author{border-inline-start:3px solid var(--accent);padding-inline-start:.9rem}
+.authbadge{display:inline-block;margin-inline-start:.5rem;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#231a08;background:linear-gradient(135deg,var(--accent-soft),var(--accent-deep));padding:.12rem .5rem;border-radius:999px;vertical-align:middle}
+.cmt-replies{margin-top:.9rem;margin-inline-start:.6rem;padding-inline-start:1rem;border-inline-start:2px solid var(--line-2,var(--line))}
+.cmt-replies .cmt{margin:.8rem 0 0}
+.reply-bar{margin-top:.6rem}
+.reply-btn{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:.85rem;font-weight:600;padding:.15rem 0}
+.reply-form{margin-top:.7rem;display:flex;flex-direction:column;gap:.55rem}
+.reply-form .rf-name,.reply-form .rf-body{width:100%;box-sizing:border-box;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;color:var(--ivory);font:inherit}
+.reply-form .rf-send{align-self:flex-start;padding:.5rem 1.05rem;font-size:.85rem}
 .cmt{border-top:1px solid var(--line);padding:1.1rem 0}
 .cmt .who{color:var(--ivory);font-weight:600;font-size:.98rem}
 .cmt .meta{color:var(--slate);font-size:.78rem;margin-inline-start:.55rem}
@@ -365,24 +374,65 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   soon.hidden=true; if(form) form.hidden=false;
   var headers={apikey:SB_KEY, Authorization:"Bearer "+SB_KEY};
   function fmt(iso){ try{return new Date(iso).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});}catch(e){return '';} }
+  function node(r){
+    var c=document.createElement('div'); c.className='cmt'+(r.is_author?' author':'');
+    var head=document.createElement('div');
+    var who=document.createElement('span'); who.className='who'; who.setAttribute('dir','auto'); who.textContent=r.name||'';
+    head.appendChild(who);
+    if(r.is_author){ var bd=document.createElement('span'); bd.className='authbadge'; bd.textContent='Yaron \u00b7 author'; head.appendChild(bd); }
+    var meta=document.createElement('span'); meta.className='meta'; meta.textContent=fmt(r.created_at); head.appendChild(meta);
+    var txt=document.createElement('div'); txt.className='ctext'; txt.setAttribute('dir','auto'); txt.textContent=r.body||'';
+    c.appendChild(head); c.appendChild(txt);
+    if(r.body_translation){ var tr=document.createElement('div'); tr.className='ctext-tr'; tr.setAttribute('dir','auto'); tr.textContent=r.body_translation; c.appendChild(tr); }
+    return c;
+  }
+  function postReply(parentId, name, body, statusEl, done){
+    fetch(SB_URL+"/rest/v1/pilgrimage_comments",{method:"POST",
+      headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},headers),
+      body:JSON.stringify({page_id:PAGE,name:name,body:body,parent_id:parentId})})
+    .then(function(r){ if(!r.ok) throw new Error('post'); })
+    .then(function(){ if(statusEl){ statusEl.className='form-msg ok'; statusEl.hidden=false; statusEl.textContent='Reply shared. \u00b7 \u05d4\u05ea\u05d2\u05d5\u05d1\u05d4 \u05e9\u05d5\u05ea\u05e4\u05d4.'; } done&&done(); })
+    .catch(function(){ if(statusEl){ statusEl.className='form-msg err'; statusEl.hidden=false; statusEl.textContent='Could not post that just now. Please try again.'; } });
+  }
+  function replyUI(parentId, container){
+    var bar=document.createElement('div'); bar.className='reply-bar';
+    var link=document.createElement('button'); link.type='button'; link.className='reply-btn'; link.textContent='Reply \u00b7 \u05dc\u05d4\u05d2\u05d9\u05d1';
+    bar.appendChild(link); container.appendChild(bar);
+    var open=false, formWrap=null;
+    link.addEventListener('click', function(){
+      if(formWrap){ var showing=formWrap.style.display!=='none'; formWrap.style.display=showing?'none':''; return; }
+      formWrap=document.createElement('div'); formWrap.className='reply-form';
+      var n=document.createElement('input'); n.type='text'; n.placeholder='Your name \u00b7 \u05d4\u05e9\u05dd \u05e9\u05dc\u05da'; n.className='rf-name'; n.setAttribute('dir','auto');
+      var b=document.createElement('textarea'); b.rows=3; b.placeholder='Your reply \u00b7 \u05d4\u05ea\u05d2\u05d5\u05d1\u05d4 \u05e9\u05dc\u05da'; b.className='rf-body'; b.setAttribute('dir','auto');
+      var sb=document.createElement('button'); sb.type='button'; sb.className='btn btn-primary rf-send'; sb.textContent='Post reply \u00b7 \u05e4\u05e8\u05e1\u05d5\u05dd \u05ea\u05d2\u05d5\u05d1\u05d4';
+      var st=document.createElement('div'); st.className='form-msg'; st.hidden=true;
+      formWrap.appendChild(n); formWrap.appendChild(b); formWrap.appendChild(sb); formWrap.appendChild(st);
+      container.appendChild(formWrap);
+      sb.addEventListener('click', function(){
+        var nm=n.value.trim(), bd=b.value.trim(); if(!nm||!bd) return;
+        sb.disabled=true; sb.textContent='Posting\u2026';
+        postReply(parentId, nm, bd, st, function(){ b.value=''; setTimeout(load, 700); });
+      });
+    });
+  }
   function render(rows){
     listEl.textContent='';
     if(!rows || !rows.length){ var e=document.createElement('div'); e.className='cmt-empty'; e.textContent='Be the first to leave a word. \u00b7 \u05d4\u05d9\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d4\u05e9\u05d0\u05d9\u05e8 \u05de\u05d9\u05dc\u05d4.'; listEl.appendChild(e); return; }
-    rows.forEach(function(r){
-      var c=document.createElement('div'); c.className='cmt';
-      var head=document.createElement('div');
-      var who=document.createElement('span'); who.className='who'; who.setAttribute('dir','auto'); who.textContent=r.name||'';
-      var meta=document.createElement('span'); meta.className='meta'; meta.textContent=fmt(r.created_at);
-      head.appendChild(who); head.appendChild(meta);
-      var txt=document.createElement('div'); txt.className='ctext'; txt.setAttribute('dir','auto'); txt.textContent=r.body||'';
-      c.appendChild(head); c.appendChild(txt);
-      if(r.body_translation){ var tr=document.createElement('div'); tr.className='ctext-tr'; tr.setAttribute('dir','auto'); tr.textContent=r.body_translation; c.appendChild(tr); }
+    var kids={};
+    rows.forEach(function(r){ if(r.parent_id){ (kids[r.parent_id]=kids[r.parent_id]||[]).push(r); } });
+    var tops=rows.filter(function(r){ return !r.parent_id; });
+    tops.sort(function(a,b){ return (b.created_at>a.created_at)?1:-1; });
+    tops.forEach(function(r){
+      var c=node(r);
+      var reps=(kids[r.id]||[]).slice().sort(function(a,b){ return (a.created_at>b.created_at)?1:-1; });
+      if(reps.length){ var rc=document.createElement('div'); rc.className='cmt-replies'; reps.forEach(function(rr){ rc.appendChild(node(rr)); }); c.appendChild(rc); }
+      replyUI(r.id, c);
       listEl.appendChild(c);
     });
   }
   function load(){
-    fetch(SB_URL+"/rest/v1/pilgrimage_comments?select=id,created_at,name,body,body_translation&page_id=eq."+PAGE+"&approved=eq.true&order=created_at.desc&limit=300",{headers:headers})
-      .then(function(r){return r.json();}).then(render).catch(function(){});
+    fetch(SB_URL+"/rest/v1/pilgrimage_comments?select=id,created_at,name,body,body_translation,parent_id,is_author&page_id=eq."+PAGE+"&approved=eq.true&order=created_at.desc&limit=500",{headers:headers})
+      .then(function(r){return r.json();}).then(function(d){ if(Array.isArray(d)) render(d); }).catch(function(){});
   }
   if(form){ form.addEventListener('submit', function(e){
     e.preventDefault();
