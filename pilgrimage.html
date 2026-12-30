@@ -409,7 +409,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       formWrap.appendChild(n); formWrap.appendChild(b); formWrap.appendChild(sb); formWrap.appendChild(st);
       container.appendChild(formWrap);
       sb.addEventListener('click', function(){
-        var nm=n.value.trim(), bd=b.value.trim(); if(!nm||!bd) return;
+        var nm=n.value.trim(), bd=b.value.trim();
+        if(!nm||!bd){ st.hidden=false; st.className='form-msg err'; st.textContent='Please add your name and your reply. \u00b7 \u05e0\u05d0 \u05dc\u05de\u05dc\u05d0 \u05e9\u05dd \u05d5\u05ea\u05d2\u05d5\u05d1\u05d4.'; return; }
         sb.disabled=true; sb.textContent='Posting\u2026';
         postReply(parentId, nm, bd, st, function(){ b.value=''; setTimeout(load, 700); });
       });
@@ -438,7 +439,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     e.preventDefault();
     if(form.website && form.website.value){ return; }
     var name=form.name.value.trim(), email=form.email.value.trim(), body=form.body.value.trim();
-    if(!name || !body) return;
+    if(!name || !body){ msg.hidden=false; msg.className="form-msg err"; msg.textContent="Please add your name and a comment. \u00b7 \u05e0\u05d0 \u05dc\u05de\u05dc\u05d0 \u05e9\u05dd \u05d5\u05ea\u05d2\u05d5\u05d1\u05d4."; return; }
     btn.disabled=true; btn.textContent="Posting\u2026";
     fetch(SB_URL+"/rest/v1/pilgrimage_comments",{method:"POST",
       headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},headers),
