@@ -64,7 +64,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.14;text-wrap:
 .hero .lede.he{direction:rtl;font-family:var(--he-sans);margin-top:1rem;color:var(--slate)}
 .hero .map-line{margin:1.8rem auto 0;max-width:560px;display:flex;align-items:center;justify-content:center;gap:.6rem;color:var(--slate);font-size:.9rem}
 .hero .map-line .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-.hero .map-line .track{flex:1;height:1px;background:linear-gradient(90deg,var(--accent),var(--line-2))}
+.hero .map-line .track{position:relative;flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--line-2))}
+.hero .map-line .track-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .6s ease}
+.hero .map-line .track-here{position:absolute;top:50%;left:0;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid #0b1020;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,198,123,.22);display:none;transition:left .6s ease}
+.hero .prog-nums{max-width:560px;margin:.6rem auto 0;display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;color:var(--slate)}
+.hero .prog-nums strong{color:var(--ivory);font-weight:600}
+.hero .prog-he{max-width:560px;margin:.25rem auto 0;text-align:center;font-size:.8rem;color:var(--slate)}
 /* section */
 .sec{padding:2.2rem 0}
 .rule{max-width:var(--readw);margin:0 auto;border:0;border-top:1px solid var(--line)}
@@ -211,7 +216,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="he-title" lang="he" dir="rtl">מרישיקש לוורנאסי</div>
     <p class="lede">A solo walk, close to 1,000 km along the Ganga. No planned route, no end date. Dedicated to everyone standing at a crossroads where something ends and something new is born.</p>
     <p class="lede he" lang="he" dir="rtl">הליכה לבד, קרוב לאלף קילומטר לאורך נהר הגנגס. בלי מסלול מתוכנן, בלי מועד סיום. מוקדש לכל מי שעומד בצומת שבה משהו מסתיים ומשהו חדש נולד.</p>
-    <div class="map-line"><span class="dot" aria-hidden="true"></span><span>Rishikesh</span><span class="track" aria-hidden="true"></span><span>Varanasi</span><span class="dot" aria-hidden="true"></span></div>
+    <div class="map-line"><span class="dot" aria-hidden="true"></span><span>Rishikesh</span><span class="track" aria-hidden="true"><span class="track-fill" id="trackFill"></span><span class="track-here" id="trackHere"></span></span><span>Varanasi</span><span class="dot" aria-hidden="true"></span></div>
+    <div class="prog-nums"><span id="kmWalked" class="km-walked"></span><span id="kmLeft" class="km-left"></span></div>
+    <div class="prog-he" id="kmHe" lang="he" dir="rtl"></div>
   </div></section>
 
   <hr class="rule">
@@ -449,6 +456,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     .catch(function(){ msg.hidden=false; msg.className="form-msg err"; msg.textContent="Could not post that just now. Please try again."; btn.disabled=false; btn.textContent="Post comment \u00b7 \u05e4\u05e8\u05e1\u05d5\u05dd"; });
   }); }
   load();
+})();
+</script>
+<script>
+(function(){
+  var SB="https://jrwxoiinqkijussjahtb.supabase.co";
+  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impyd3hvaWlucWtpanVzc2phaHRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwODg5NjIsImV4cCI6MjA5NTY2NDk2Mn0.idmNeLBoRYl8HjG33VFGKZWpCvl1XCtelMviOf2Iab8";
+  var fill=document.getElementById('trackFill'), here=document.getElementById('trackHere'),
+      kw=document.getElementById('kmWalked'), kl=document.getElementById('kmLeft'), kh=document.getElementById('kmHe');
+  if(!fill) return;
+  fetch(SB+"/rest/v1/pilgrimage_progress?select=km_walked,km_total&id=eq.1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!Array.isArray(d)||!d.length) return;
+      var w=d[0].km_walked||0, t=d[0].km_total||0, left=Math.max(t-w,0);
+      var pct=t>0?Math.max(2,Math.min(98,100*w/t)):0;
+      fill.style.width=pct+'%';
+      here.style.left=pct+'%'; here.style.display='block';
+      if(kw) kw.innerHTML='<strong>'+w+' km</strong> walked';
+      if(kl) kl.innerHTML='<strong>'+left+' km</strong> to go';
+      if(kh) kh.textContent='\u05e0\u05e2\u05e9\u05d5 '+w+' \u05e7"\u05de \u00b7 \u05e0\u05d5\u05ea\u05e8\u05d5 '+left+' \u05e7"\u05de';
+    }).catch(function(){});
 })();
 </script>
 </body>
